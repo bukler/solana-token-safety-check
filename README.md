@@ -93,7 +93,9 @@ Set `COINGECKO_API_KEY` in the Vercel dashboard (Environment Variables) to use t
 
 ### Option B — GitHub Pages (static demo, free)
 
-`main` pushes run `.github/workflows/deploy-pages.yml`: `npm run build:static` → `out/` → GitHub Pages. The static build temporarily moves `src/app/api` aside (Next.js static export cannot export request-dependent Route Handlers) and restores it afterwards; the API routes stay in the repo and work on any server deployment. The static site calls CoinGecko/GeckoTerminal directly from the browser (CORS allows it) and falls back the same way.
+The static export (`npm run build:static` → `out/`) is published to the **`gh-pages` branch**, which GitHub Pages serves at https://bukler.github.io/solana-token-safety-check/. The static build temporarily moves `src/app/api` aside (Next.js static export cannot export request-dependent Route Handlers) and restores it afterwards; the API routes stay in the repo and work on any server deployment. The static site calls CoinGecko/GeckoTerminal directly from the browser (CORS allows it) and falls back the same way.
+
+> Note: the repo also ships `.github/workflows/deploy-pages.yml` (Actions-based deploy) in the local working copy, but it could not be pushed: the stored GitHub token has only the `repo` scope, and GitHub refuses `.github/workflows/*` files without the `workflow` scope. Until the token is re-authorized with that scope, Pages deploys from the `gh-pages` branch as described above.
 
 > The Pages demo has no server, so the Blink endpoint is **not live** on the Pages URL. The Blink code is in the repo (`app/api/actions/check/route.ts`) and goes live with any Vercel deploy; the demo video shows it running against a local server. This is stated here deliberately — the Pages link is the web demo, not the Blink host.
 
