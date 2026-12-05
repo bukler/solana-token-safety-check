@@ -72,10 +72,12 @@ export function drawShareCard(report: SafetyReport): HTMLCanvasElement {
   // Score
   ctx.fillStyle = "#f8fafc";
   ctx.font = "800 72px system-ui, sans-serif";
-  ctx.fillText(`${report.score}`, 460, 300);
+  const scoreText = `${report.score}`;
+  const scoreWidth = ctx.measureText(scoreText).width;
+  ctx.fillText(scoreText, 460, 300);
   ctx.fillStyle = "#94a3b8";
   ctx.font = "400 28px system-ui, sans-serif";
-  ctx.fillText("/ 100", 560, 300);
+  ctx.fillText("/ 100", 460 + scoreWidth + 14, 300);
 
   // Price line
   ctx.fillStyle = "#e2e8f0";
